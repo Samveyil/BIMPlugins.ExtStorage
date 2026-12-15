@@ -47,6 +47,8 @@
 	<PropertyGroup Condition="$(Configuration.Contains('2026'))">
 		<TargetFramework>net8.0-windows</TargetFramework>
 		<RevitVersion>2026</RevitVersion>
+		<!-- 2026.5 needs net10 -->
+		<RevitApiVersion>2026.4.*</RevitApiVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="$(Configuration.Contains('2027'))">
@@ -122,20 +124,14 @@
 		<GenerateDocumentationFile>false</GenerateDocumentationFile>
 	</PropertyGroup>
 
-	<Choose>
-		<When Condition="'$(RevitVersion)' != 2026">
-			<ItemGroup>
-				<PackageReference Include="Revit_All_Main_Versions_API_x64" Version="$(RevitVersion).*" IncludeAssets="build; compile" PrivateAssets="All" />
-			</ItemGroup>
-		</When>
-		<Otherwise>
-			<ItemGroup>
-				<PackageReference Include="Revit_All_Main_Versions_API_x64" Version="2026.4.*" IncludeAssets="build; compile" PrivateAssets="All" />
-			</ItemGroup>
-		</Otherwise>
-	</Choose>
+	<PropertyGroup Condition="'$(RevitApiVersion)' == ''">
+		<RevitApiVersion>$(RevitVersion).*</RevitApiVersion>
+	</PropertyGroup>
 
-	
+	<ItemGroup>
+		<PackageReference Include="Revit_All_Main_Versions_API_x64" Version="$(RevitApiVersion)" IncludeAssets="build; compile" PrivateAssets="All" />
+	</ItemGroup>
+
 	<ItemGroup>
 		<None Include="..\README.md" Pack="true" PackagePath="\" Visible="false" />
 		<None Include="Resources\icon.png" Pack="true" PackagePath="\" />
