@@ -236,4 +236,4 @@ Some types follow the Revit API:
 
 ## License
 
-[MIT](https://github.com/Samveyil/BIMPlugins.ExtStorage/blob/master/LICENSE)
+This project is [licensed](https://github.com/Samveyil/BIMPlugins.ExtStorage/blob/master/LICENSE) under the [MIT License](https://en.wikipedia.org/wiki/MIT_License).
