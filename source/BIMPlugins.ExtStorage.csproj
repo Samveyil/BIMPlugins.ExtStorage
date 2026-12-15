@@ -92,7 +92,7 @@
 	<PropertyGroup>
 		<Company>BIMPlugins</Company>
 		<Authors>Samir Shibliev</Authors>
-		<Description>Extension methods and helpers for the Autodesk Revit API: element collection, parameters, units, selection, geometry, transforms and failure handling. Builds for Revit 2019–2025.</Description>
+		<Description>Extension methods and helpers for the Autodesk Revit API: element collection, parameters, units, selection, geometry, transforms and failure handling.</Description>
 		<PackageTags>revit;revit-api;autodesk;bim;extensions</PackageTags>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<CopyrightYears>$([System.DateTime]::Now.ToString('yyyy'))</CopyrightYears>
