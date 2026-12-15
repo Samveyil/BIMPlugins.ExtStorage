@@ -10,12 +10,12 @@
 	</PropertyGroup>
 
 	<PropertyGroup Condition="$(Configuration.Contains('2019'))">
-		<TargetFramework>net48</TargetFramework>
+		<TargetFramework>net47</TargetFramework>
 		<RevitVersion>2019</RevitVersion>
 	</PropertyGroup>
 
 	<PropertyGroup Condition="$(Configuration.Contains('2020'))">
-		<TargetFramework>net48</TargetFramework>
+		<TargetFramework>net47</TargetFramework>
 		<RevitVersion>2020</RevitVersion>
 	</PropertyGroup>
 
