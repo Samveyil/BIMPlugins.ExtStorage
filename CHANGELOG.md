@@ -3,7 +3,11 @@
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/),
 versions follow [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
-Each Revit version has its own package: `0.8.0` is released as `2019.8.0` … `2027.8.0`.
+Each Revit version has its own package: `0.8.1` is released as `2019.8.1` … `2027.8.1`.
+
+## [0.8.1] / 2026-12-15
+### Updated
+- Packages for Revit 2019 and 2020 target `net47` instead of `net48`, so they also install in `net47` projects.
 
 ## [0.8.0] / 2026-11-25
 ### Breaking changes
@@ -68,6 +72,7 @@ First release on nuget.org.
 ### Removed
 - `SelectionMethods.GetIfcElements`, `IFCParameterFilter` and `IgnoredCategoryFilter`.
 
+[0.8.1]: https://github.com/Samveyil/BIMPlugins.ExtStorage/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/Samveyil/BIMPlugins.ExtStorage/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/Samveyil/BIMPlugins.ExtStorage/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/Samveyil/BIMPlugins.ExtStorage/compare/v0.6.0...v0.6.1
