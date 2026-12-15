@@ -14,8 +14,5 @@ public class Build : BIMPluginsBuild
     [Parameter("Name of the project to build")]
     protected override string ProjectName { get; } = "BIMPlugins.ExtStorage";
 
-    [Parameter("Configurations to build")]
-    protected override string[] Configurations { get; } = { "R2019", "R2020", "R2021", "R2022", "R2023", "R2024", "R2025" };
-
     public static int Main() => Execute<Build>(x => x.Compile);
 }

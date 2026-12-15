@@ -27,7 +27,7 @@
         "Clean",
         "Compile",
         "CopyDllsToRevitFolder",
-        "PushToNugetRepositiry",
+        "PushToNugetRepository",
         "ReleasePackage"
       ]
     },
@@ -104,7 +104,7 @@
       "properties": {
         "Configurations": {
           "type": "array",
-          "description": "Configurations to build",
+          "description": "Configurations to build, by default taken from the .csproj",
           "items": {
             "type": "string"
           }
@@ -112,6 +112,11 @@
         "FolderName": {
           "type": "string",
           "description": "Name of the Revit add-in folder to copy into"
+        },
+        "NugetApiKey": {
+          "type": "string",
+          "description": "NuGet API key (--nuget-api-key or env NUGET_API_KEY)",
+          "default": "Secrets must be entered via 'nuke :secrets [profile]'"
         },
         "NugetSource": {
           "type": "string",
@@ -124,6 +129,10 @@
         "ProjectName": {
           "type": "string",
           "description": "Name of the project to build"
+        },
+        "ReleaseVersion": {
+          "type": "string",
+          "description": "Version to use instead of the one in code, e.g. 1.2.0 or v1.2.0-beta.1"
         },
         "Solution": {
           "type": "string",

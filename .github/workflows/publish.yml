@@ -14,13 +14,12 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      # SDK 9: the build project targets net9.0.
       - uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: 9.0.x
+          dotnet-version: 10.0.x
 
       # Tag v0.5.9 must match MajorVersion.MinorVersion.MaintenanceVersion in build/Build.cs.
-      # The packages get the Revit version as major: 2019.5.9 … 2025.5.9.
+      # The packages get the Revit version as major: 2019.5.9 … 2027.5.9.
       - name: Check tag matches build version
         shell: pwsh
         run: |
@@ -35,21 +34,10 @@ jobs:
           # Nuke reads the VersionSuffix parameter from the VERSION_SUFFIX variable
           if ($suffix) { "VERSION_SUFFIX=$suffix" >> $env:GITHUB_ENV }
 
-      # NUKE 9.0.4 cannot find MSBuild of newer Visual Studio versions on the runner by itself,
-      # so pass the path explicitly: NUKE takes it from the MSBUILD_EXE variable.
-      - name: Locate MSBuild
-        shell: pwsh
-        run: |
-          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
-          $msbuild = & $vswhere -latest -products * -requires Microsoft.Component.MSBuild -find 'MSBuild\**\Bin\MSBuild.exe' | Select-Object -First 1
-          if (-not $msbuild) { throw "MSBuild was not found by vswhere" }
-          Write-Output "MSBuild: $msbuild"
-          "MSBUILD_EXE=$msbuild" >> $env:GITHUB_ENV
-
       - name: Build
         run: dotnet run --project build/_build.csproj -- Compile
 
       # Trusted Publishing from BIMPlugins.Nuke: with --nuget-user and 'id-token: write' the target exchanges
       # the GitHub OIDC token for a short-lived nuget.org key itself, no API key is stored anywhere.
       - name: Push
-        run: dotnet run --project build/_build.csproj --no-build -- PushToNugetRepositiry --nuget-user SamirShibliev
+        run: dotnet run --project build/_build.csproj --no-build -- PushToNugetRepository --nuget-user SamirShibliev
