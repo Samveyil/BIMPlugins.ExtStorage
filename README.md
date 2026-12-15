@@ -11,29 +11,8 @@ transforms, documents and failure handling.
 
 ## Installation
 
-Each Revit version has its own package version:
-
-| Revit       | Target framework  | Package version     |
-|-------------|-------------------|---------------------|
-| 2019 – 2024 | `net48`           | `2019.*` … `2024.*` |
-| 2025 – 2026 | `net8.0-windows`  | `2025.*`, `2026.*`  |
-| 2027        | `net10.0-windows` | `2027.*`            |
-
 ```xml
 <PackageReference Include="BIMPlugins.ExtStorage" Version="$(RevitVersion).*" />
-```
-
-`RevitVersion` is a property of your project, for example `2025`. The package does not include `RevitAPI.dll`
-and `RevitAPIUI.dll`, reference them separately.
-
-```C#
-using BIMPlugins.ExtStorage;                             // RevitAPI
-using BIMPlugins.ExtStorage.Extensions;
-using BIMPlugins.ExtStorage.Extensions.UtilsExtensions;  // units, transforms, draw order, solids
-using BIMPlugins.ExtStorage.Methods;                     // ParameterMethods, FileMethods
-using BIMPlugins.ExtStorage.FailuresProcessing;          // WarningSkipper
-using BIMPlugins.ExtStorage.Interfaces;                  // FamilyLoadOptions
-using BIMPlugins.ExtStorage.Comparers;                   // NaturalComparer
 ```
 
 ## RevitAPI
